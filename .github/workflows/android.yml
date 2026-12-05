@@ -1,4 +1,6 @@
-name: Android APK
+# Builds the Android APK and the iOS IPA, then publishes both in one release.
+# (File name kept so release numbers keep counting up.)
+name: Apps (Android + iOS)
 
 on:
   push:
@@ -6,6 +8,7 @@ on:
     paths:
       - 'web/**'
       - 'android/**'
+      - 'ios/**'
       - '.github/workflows/android.yml'
   workflow_dispatch:
 
@@ -13,7 +16,7 @@ permissions:
   contents: write
 
 jobs:
-  build:
+  android:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -71,13 +74,60 @@ jobs:
           name: jory-game-apk
           path: jory-game.apk
 
+  ios:
+    runs-on: macos-14
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install XcodeGen
+        run: brew install xcodegen
+
+      - name: Generate Xcode project
+        working-directory: ios
+        run: xcodegen generate
+
+      - name: Build app (unsigned)
+        working-directory: ios
+        run: |
+          xcodebuild -project JoryGame.xcodeproj -scheme JoryGame \
+            -configuration Release -sdk iphoneos -destination 'generic/platform=iOS' \
+            -derivedDataPath build \
+            MARKETING_VERSION=1.0.${{ github.run_number }} CURRENT_PROJECT_VERSION=${{ github.run_number }} \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
+            build | tail -40
+          test -d build/Build/Products/Release-iphoneos/JoryGame.app
+
+      - name: Package IPA
+        run: |
+          mkdir Payload
+          cp -R ios/build/Build/Products/Release-iphoneos/JoryGame.app Payload/
+          ls Payload/JoryGame.app/web
+          zip -qry jory-game.ipa Payload
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: jory-game-ipa
+          path: jory-game.ipa
+
+  release:
+    needs: [android, ios]
+    if: ${{ !cancelled() && needs.android.result == 'success' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          merge-multiple: true
+
       - name: Publish release
         uses: softprops/action-gh-release@v2
         with:
           tag_name: v1.0.${{ github.run_number }}
           name: لعبة الجوري حميد (مس جوجو) 1.0.${{ github.run_number }}
           body: |
-            حمّل الملف jory-game.apk على جهاز أندرويد وثبّته.
-            إذا طلب الجهاز ذلك، اسمح بالتثبيت من مصادر غير معروفة.
-          files: jory-game.apk
+            **أندرويد:** حمّل jory-game.apk وثبّته (اسمح بالتثبيت من مصادر غير معروفة إذا طُلب).
+            **iPhone / iPad:** الملف jory-game.ipa غير موقّع؛ ثبّته بأداة مثل Sideloadly أو AltStore باستخدام حساب Apple.
+          files: |
+            jory-game.apk
+            jory-game.ipa
+          fail_on_unmatched_files: false
           make_latest: true

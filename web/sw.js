@@ -1,5 +1,5 @@
 // Offline cache for لعبة الجوري حميد — bump VERSION when files change.
-const VERSION = 'jojo-v2';
+const VERSION = 'jojo-v3';
 const FILES = [
   './', 'index.html', 'manifest.webmanifest',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/maskable-512.png', 'icons/apple-touch-icon.png',

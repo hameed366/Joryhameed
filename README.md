@@ -7,6 +7,9 @@
 - **تطبيق الويب:** https://hameed366.github.io/Joryhameed/
   افتحي الرابط في الجوال، ثم من قائمة المتصفح اختاري «إضافة إلى الشاشة الرئيسية».
 - **تطبيق أندرويد:** [تحميل jory-game.apk](https://github.com/hameed366/Joryhameed/releases/latest/download/jory-game.apk)
+- **تطبيق iPhone / iPad:** [تحميل jory-game.ipa](https://github.com/hameed366/Joryhameed/releases/latest/download/jory-game.ipa)
+  الملف غير موقّع (Apple لا تسمح بالتوقيع بدون حساب مطوّر). ثبّته من الكمبيوتر بأداة **Sideloadly** أو **AltStore** وسجّل بحساب Apple العادي.
+  مع الحساب المجاني يعمل التطبيق ٧ أيام ثم تعيد توقيعه بنفس الأداة. البديل الأسهل على iPhone: افتح رابط الويب في Safari ← زر المشاركة ← «إضافة إلى الشاشة الرئيسية».
 
 ## ما في اللعبة
 
@@ -25,6 +28,7 @@
 | المجلد | المحتوى |
 |---|---|
 | `web/` | اللعبة نفسها مع ملف التطبيق وعامل الخدمة (للعمل بدون إنترنت) والخطوط والأيقونات |
+| `ios/` | مشروع iOS (يُولَّد بـ XcodeGen) يعرض اللعبة من داخل التطبيق؛ يُبنى على خوادم Mac في GitHub |
 | `android/` | مشروع أندرويد يعرض اللعبة من داخل التطبيق؛ ينسخ `web/` عند كل بناء |
 | `.github/workflows/` | نشر `web/` على GitHub Pages، وبناء ملف APK ونشره في صفحة الإصدارات |
 
@@ -33,4 +37,4 @@
 1. **تطبيق الويب:** Settings ← Pages ← تحت Source اختر **GitHub Actions**، ثم من Actions شغّل «Web app (GitHub Pages)».
 2. **مفتاح التوقيع:** المفتاح محفوظ مشفّرًا في `android/release.jks.enc` (نفس مفتاح لعبة محمد نور).
    أضف سرًّا واحدًا في Settings ← Secrets and variables ← Actions:
-   الاسم `ANDROID_KEYSTORE_PASSWORD` والقيمة كلمة مرور المفتاح نفسها. ثم شغّل «Android APK» من Actions.
+   الاسم `ANDROID_KEYSTORE_PASSWORD` والقيمة كلمة مرور المفتاح نفسها. ثم شغّل «Apps (Android + iOS)» من Actions.
