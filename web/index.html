@@ -24,7 +24,7 @@
 <style>
 /* VOICE: sweet, sparkly, confident — a polished kids' arcade game for a girl
    IDEA: a purple jewel-box console with chunky candy buttons
-   PICTURE: "Miss Jojo" princess-kitten mascot with a gold tiara who cheers or pouts each answer
+   PICTURE: "Miss Jojo" glossy soft-3D princess kitten with a gold tiara and big bow who cheers or pouts each answer
    COLOUR and TYPE: violet ground, deep plum, candy-pink accent, gold stars; Baloo Bhaijaan 2
    LAYOUT: one column, phone first; HUD, big question card, 2×2 answer pads */
 :root{color-scheme:light dark;
@@ -34,7 +34,7 @@
 --deep:#4c1d95;--deepD:#2b0d5e;--pink:#ff5fa8;--pinkD:#c2367a;--gold:#ffd23f;--goldD:#c99800;--good:#22a866;--goodD:#157444;--bad:#e63946;--badD:#9f1d28}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);background-image:radial-gradient(rgba(255,255,255,.17) 1.6px,transparent 2.2px),radial-gradient(rgba(255,180,220,.14) 1.2px,transparent 1.8px);background-size:30px 30px,46px 46px;background-position:0 0,15px 22px;color:var(--ink);font:17px/1.55 "Baloo Bhaijaan 2","Cairo",system-ui,sans-serif;overflow-x:clip;min-height:100vh;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;overscroll-behavior:none}
+body{margin:0;background:var(--bg);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cg fill='none' stroke='white' stroke-opacity='.22' stroke-width='2.2' stroke-linejoin='round'%3E%3Cpath d='M30 44s-12-7-12-15a6.5 6.5 0 0 1 12-3.5A6.5 6.5 0 0 1 42 29c0 8-12 15-12 15z'/%3E%3Cpath d='M88 104s-9-5.5-9-11.5a5 5 0 0 1 9-2.6 5 5 0 0 1 9 2.6c0 6-9 11.5-9 11.5z'/%3E%3C/g%3E%3C/svg%3E"),radial-gradient(rgba(255,255,255,.15) 1.4px,transparent 2px);background-size:120px 120px,30px 30px;background-position:0 0,15px 15px;color:var(--ink);font:17px/1.55 "Baloo Bhaijaan 2","Cairo",system-ui,sans-serif;overflow-x:clip;min-height:100vh;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;overscroll-behavior:none}
 .wrap{max-width:780px;margin:0 auto;padding:calc(18px + env(safe-area-inset-top)) max(4vw,14px) calc(48px + env(safe-area-inset-bottom))}
 [hidden]{display:none!important}
 button{font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
@@ -267,30 +267,40 @@ function gen(op,lv){
 const mk=(op,a,b)=>({op,a,b,r:op==='add'?a+b:op==='sub'?a-b:op==='div'?a/b:a*b,k:op+a+'_'+b});
 
 const BUNNY=`<svg class="jojo" viewBox="0 0 120 128" aria-hidden="true">
-<ellipse cx="60" cy="122" rx="34" ry="5" fill="rgba(20,0,50,.25)"/>
-<path d="M84 110q24-2 20-28q-2-10-11-7" stroke="#b28af0" stroke-width="9" stroke-linecap="round" fill="none"/>
-<circle cx="93" cy="75" r="5.5" fill="#ff8fc8"/>
-<ellipse cx="60" cy="104" rx="27" ry="17" fill="#b28af0"/>
-<ellipse cx="46" cy="117" rx="9" ry="5.5" fill="#fff"/><ellipse cx="74" cy="117" rx="9" ry="5.5" fill="#fff"/>
-<path d="M24 58L28 20L54 40Z" fill="#c9a7ff"/><path d="M30 50L32 30L47 41Z" fill="#ff9fd0"/>
-<path d="M96 58L92 20L66 40Z" fill="#c9a7ff"/><path d="M90 50L88 30L73 41Z" fill="#ff9fd0"/>
-<ellipse cx="60" cy="70" rx="40" ry="34" fill="#c9a7ff"/>
-<path d="M45 40l3-11 6 7 6-11 6 11 6-7 3 11z" fill="#ffd23f" stroke="#e0a800" stroke-width="1.5" stroke-linejoin="round"/>
-<circle cx="60" cy="36" r="3" fill="#ff5fa8"/>
-<ellipse cx="60" cy="84" rx="17" ry="12" fill="#fff"/>
-<ellipse cx="43" cy="67" rx="7.5" ry="9" fill="#2b0d5e"/><ellipse cx="77" cy="67" rx="7.5" ry="9" fill="#2b0d5e"/>
-<circle class="pu" cx="45.5" cy="63.5" r="3" fill="#fff"/><circle class="pu" cx="79.5" cy="63.5" r="3" fill="#fff"/>
-<circle class="pu" cx="41" cy="70" r="1.4" fill="#fff"/><circle class="pu" cx="75" cy="70" r="1.4" fill="#fff"/>
-<g class="lid" style="transform-origin:60px 58px"><path d="M35 67a8 9 0 0 1 16 0zM69 67a8 9 0 0 1 16 0z" fill="#c9a7ff"/></g>
-<circle cx="31" cy="80" r="6" fill="#ff9fd0" opacity=".75"/><circle cx="89" cy="80" r="6" fill="#ff9fd0" opacity=".75"/>
-<path d="M42 82h-15M42 86l-14 4M78 82h15M78 86l14 4" stroke="#9a78d8" stroke-width="1.6" stroke-linecap="round"/>
-<path d="M56 78h8l-4 4z" fill="#ff5fa8"/>
-<path class="smile" d="M53 86q3.5 4 7 0q3.5 4 7 0" stroke="#2b0d5e" stroke-width="2.2" stroke-linecap="round" fill="none"/>
-<path class="frown" d="M54 91q6-5 12 0" stroke="#2b0d5e" stroke-width="2.4" stroke-linecap="round" fill="none"/>
-<g transform="translate(60 103)"><path d="M0 0l-11-6v12zM0 0l11-6v12z" fill="#ff5fa8"/><circle r="3.5" fill="#c2367a"/></g>
-<path class="spark" d="M106 18l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="#ffd23f"/>
-<path class="spark" d="M12 36l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#ffd23f"/></svg>`;
-['#mHome','#mPlay','#mEnd'].forEach(s=>$(s).innerHTML=BUNNY);
+<defs>
+<radialGradient id="fur§" cx="38%" cy="28%" r="80%"><stop offset="0" stop-color="#f3eaff"/><stop offset=".5" stop-color="#c9a8ff"/><stop offset="1" stop-color="#9a6fe6"/></radialGradient>
+<radialGradient id="bod§" cx="40%" cy="20%" r="85%"><stop offset="0" stop-color="#dcc6ff"/><stop offset="1" stop-color="#8f63dc"/></radialGradient>
+<radialGradient id="wht§" cx="45%" cy="30%" r="75%"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#e6d8ff"/></radialGradient>
+<radialGradient id="ear§" cx="50%" cy="60%" r="70%"><stop offset="0" stop-color="#ffc2e2"/><stop offset="1" stop-color="#f27fbf"/></radialGradient>
+<linearGradient id="bow§" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e2a3ff"/><stop offset="1" stop-color="#8a3bdc"/></linearGradient>
+<linearGradient id="gld§" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff1a8"/><stop offset="1" stop-color="#f0b400"/></linearGradient>
+<radialGradient id="eye§" cx="40%" cy="30%" r="80%"><stop offset="0" stop-color="#5a2a9e"/><stop offset="1" stop-color="#1c0838"/></radialGradient>
+</defs>
+<ellipse cx="60" cy="122" rx="36" ry="5" fill="rgba(20,0,50,.28)"/>
+<path d="M86 110q24-2 20-28q-2-9-10-7" stroke="url(#bod§)" stroke-width="10" stroke-linecap="round" fill="none"/>
+<ellipse cx="60" cy="104" rx="28" ry="18" fill="url(#bod§)"/>
+<ellipse cx="45" cy="117" rx="10" ry="6" fill="url(#wht§)"/><ellipse cx="75" cy="117" rx="10" ry="6" fill="url(#wht§)"/>
+<path d="M22 60Q20 34 27 18Q42 26 55 40Z" fill="url(#fur§)"/><path d="M29 50Q28 36 32 28Q41 34 47 41Z" fill="url(#ear§)"/>
+<path d="M98 60Q100 34 93 18Q78 26 65 40Z" fill="url(#fur§)"/><path d="M91 50Q92 36 88 28Q79 34 73 41Z" fill="url(#ear§)"/>
+<ellipse cx="60" cy="70" rx="41" ry="35" fill="url(#fur§)"/>
+<ellipse cx="44" cy="48" rx="14" ry="7" fill="#fff" opacity=".45" transform="rotate(-18 44 48)"/>
+<path d="M44 41l3-11 6 7 7-12 7 12 6-7 3 11z" fill="url(#gld§)" stroke="#d99a00" stroke-width="1.2" stroke-linejoin="round"/>
+<circle cx="60" cy="36" r="3.2" fill="#ff5fa8"/><circle cx="59" cy="35" r="1" fill="#fff"/>
+<ellipse cx="60" cy="85" rx="18" ry="12.5" fill="url(#wht§)"/>
+<ellipse cx="43" cy="68" rx="8" ry="9.5" fill="url(#eye§)"/><ellipse cx="77" cy="68" rx="8" ry="9.5" fill="url(#eye§)"/>
+<circle class="pu" cx="45.8" cy="64" r="3.2" fill="#fff"/><circle class="pu" cx="79.8" cy="64" r="3.2" fill="#fff"/>
+<circle class="pu" cx="40.5" cy="71.5" r="1.5" fill="#fff"/><circle class="pu" cx="74.5" cy="71.5" r="1.5" fill="#fff"/>
+<path d="M35 62l-4-3M36 66l-5-1M85 62l4-3M84 66l5-1" stroke="#1c0838" stroke-width="1.8" stroke-linecap="round"/>
+<g class="lid" style="transform-origin:60px 58px"><path d="M34.5 68a8.5 10 0 0 1 17 0zM68.5 68a8.5 10 0 0 1 17 0z" fill="#c4a2fc"/></g>
+<ellipse cx="30" cy="81" rx="6.5" ry="5" fill="#ff8fc8" opacity=".6"/><ellipse cx="90" cy="81" rx="6.5" ry="5" fill="#ff8fc8" opacity=".6"/>
+<path d="M42 83h-14M42 87l-13 4M78 83h14M78 87l13 4" stroke="#9a78d8" stroke-width="1.5" stroke-linecap="round"/>
+<path d="M56 79h8l-4 4.5z" fill="#ff5fa8"/><ellipse cx="59" cy="79.8" rx="1.6" ry=".8" fill="#fff" opacity=".8"/>
+<path class="smile" d="M53 87q4 5 8 0q3 3.5 7-.5" stroke="#1c0838" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+<path class="frown" d="M54 92q6-5 12 0" stroke="#1c0838" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+<g transform="translate(60 104)"><path d="M-2 0Q-14-11-19-4Q-21 6-12 8Q-6 8-2 0Z" fill="url(#bow§)"/><path d="M2 0Q14-11 19-4Q21 6 12 8Q6 8 2 0Z" fill="url(#bow§)"/><path d="M-3 2l-6 12 5-1 2 4zM3 2l6 12-5-1-2 4z" fill="#8a3bdc"/><ellipse cy="0" rx="4.5" ry="4" fill="#a24ee8"/><ellipse cx="-12" cy="-3" rx="4" ry="2" fill="#fff" opacity=".45"/><ellipse cx="11" cy="-3" rx="4" ry="2" fill="#fff" opacity=".45"/></g>
+<path class="spark" d="M106 18l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="#ffe27a"/>
+<path class="spark" d="M12 36l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#ffe27a"/></svg>`;
+['#mHome','#mPlay','#mEnd'].forEach((s,i)=>$(s).innerHTML=BUNNY.replace(/§/g,i)); // unique gradient ids per copy
 const face=(id,c)=>{const o=$(id);o.className='mbox';void o.offsetWidth;if(c)o.classList.add(c)};
 
 /* sound */
