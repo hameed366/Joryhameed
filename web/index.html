@@ -24,7 +24,7 @@
 <style>
 /* VOICE: sweet, sparkly, confident — a polished kids' arcade game for a girl
    IDEA: a purple jewel-box console with chunky candy buttons
-   PICTURE: "Miss Jojo" bunny mascot with a pink bow who cheers or pouts each answer
+   PICTURE: "Miss Jojo" princess-kitten mascot with a gold tiara who cheers or pouts each answer
    COLOUR and TYPE: violet ground, deep plum, candy-pink accent, gold stars; Baloo Bhaijaan 2
    LAYOUT: one column, phone first; HUD, big question card, 2×2 answer pads */
 :root{color-scheme:light dark;
@@ -268,22 +268,28 @@ const mk=(op,a,b)=>({op,a,b,r:op==='add'?a+b:op==='sub'?a-b:op==='div'?a/b:a*b,k
 
 const BUNNY=`<svg class="jojo" viewBox="0 0 120 128" aria-hidden="true">
 <ellipse cx="60" cy="122" rx="34" ry="5" fill="rgba(20,0,50,.25)"/>
-<g transform="rotate(-14 42 34)"><ellipse cx="42" cy="30" rx="11" ry="27" fill="#f5edff"/><ellipse cx="42" cy="32" rx="5.5" ry="19" fill="#ffb3d9"/></g>
-<g transform="rotate(14 78 34)"><ellipse cx="78" cy="30" rx="11" ry="27" fill="#f5edff"/><ellipse cx="78" cy="32" rx="5.5" ry="19" fill="#ffb3d9"/></g>
-<path d="M30 108q-8-6-4-14M90 108q8-6 4-14" stroke="#e7dafb" stroke-width="10" stroke-linecap="round" fill="none"/>
-<ellipse cx="60" cy="80" rx="40" ry="38" fill="#f5edff"/>
-<ellipse cx="60" cy="96" rx="24" ry="18" fill="#fff"/>
-<circle cx="44" cy="74" r="8.5" fill="#2b0d5e"/><circle cx="76" cy="74" r="8.5" fill="#2b0d5e"/>
-<circle class="pu" cx="46.5" cy="71" r="3" fill="#fff"/><circle class="pu" cx="78.5" cy="71" r="3" fill="#fff"/>
-<g class="lid" style="transform-origin:60px 66px"><path d="M35 74a9 9 0 0 1 18 0zM67 74a9 9 0 0 1 18 0z" fill="#e7dafb"/></g>
-<path d="M36 62q6-4 11-1M73 61q5-3 11 1" stroke="#2b0d5e" stroke-width="2.5" stroke-linecap="round" fill="none"/>
-<circle cx="34" cy="86" r="6" fill="#ff9fd0" opacity=".7"/><circle cx="86" cy="86" r="6" fill="#ff9fd0" opacity=".7"/>
-<path d="M56 82h8l-4 4z" fill="#ff5fa8"/>
-<path class="smile" d="M52 90q8 8 16 0" stroke="#2b0d5e" stroke-width="2.6" stroke-linecap="round" fill="none"/>
-<path class="frown" d="M53 94q7-6 14 0" stroke="#2b0d5e" stroke-width="2.6" stroke-linecap="round" fill="none"/>
-<g transform="translate(80 44) rotate(18)"><path d="M0 0l-15-9v18zM0 0l15-9v18z" fill="#ff5fa8"/><circle r="4.5" fill="#c2367a"/></g>
-<path class="spark" d="M104 22l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="#ffd23f"/>
-<path class="spark" d="M14 40l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#ffd23f"/></svg>`;
+<path d="M84 110q24-2 20-28q-2-10-11-7" stroke="#b28af0" stroke-width="9" stroke-linecap="round" fill="none"/>
+<circle cx="93" cy="75" r="5.5" fill="#ff8fc8"/>
+<ellipse cx="60" cy="104" rx="27" ry="17" fill="#b28af0"/>
+<ellipse cx="46" cy="117" rx="9" ry="5.5" fill="#fff"/><ellipse cx="74" cy="117" rx="9" ry="5.5" fill="#fff"/>
+<path d="M24 58L28 20L54 40Z" fill="#c9a7ff"/><path d="M30 50L32 30L47 41Z" fill="#ff9fd0"/>
+<path d="M96 58L92 20L66 40Z" fill="#c9a7ff"/><path d="M90 50L88 30L73 41Z" fill="#ff9fd0"/>
+<ellipse cx="60" cy="70" rx="40" ry="34" fill="#c9a7ff"/>
+<path d="M45 40l3-11 6 7 6-11 6 11 6-7 3 11z" fill="#ffd23f" stroke="#e0a800" stroke-width="1.5" stroke-linejoin="round"/>
+<circle cx="60" cy="36" r="3" fill="#ff5fa8"/>
+<ellipse cx="60" cy="84" rx="17" ry="12" fill="#fff"/>
+<ellipse cx="43" cy="67" rx="7.5" ry="9" fill="#2b0d5e"/><ellipse cx="77" cy="67" rx="7.5" ry="9" fill="#2b0d5e"/>
+<circle class="pu" cx="45.5" cy="63.5" r="3" fill="#fff"/><circle class="pu" cx="79.5" cy="63.5" r="3" fill="#fff"/>
+<circle class="pu" cx="41" cy="70" r="1.4" fill="#fff"/><circle class="pu" cx="75" cy="70" r="1.4" fill="#fff"/>
+<g class="lid" style="transform-origin:60px 58px"><path d="M35 67a8 9 0 0 1 16 0zM69 67a8 9 0 0 1 16 0z" fill="#c9a7ff"/></g>
+<circle cx="31" cy="80" r="6" fill="#ff9fd0" opacity=".75"/><circle cx="89" cy="80" r="6" fill="#ff9fd0" opacity=".75"/>
+<path d="M42 82h-15M42 86l-14 4M78 82h15M78 86l14 4" stroke="#9a78d8" stroke-width="1.6" stroke-linecap="round"/>
+<path d="M56 78h8l-4 4z" fill="#ff5fa8"/>
+<path class="smile" d="M53 86q3.5 4 7 0q3.5 4 7 0" stroke="#2b0d5e" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+<path class="frown" d="M54 91q6-5 12 0" stroke="#2b0d5e" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+<g transform="translate(60 103)"><path d="M0 0l-11-6v12zM0 0l11-6v12z" fill="#ff5fa8"/><circle r="3.5" fill="#c2367a"/></g>
+<path class="spark" d="M106 18l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="#ffd23f"/>
+<path class="spark" d="M12 36l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#ffd23f"/></svg>`;
 ['#mHome','#mPlay','#mEnd'].forEach(s=>$(s).innerHTML=BUNNY);
 const face=(id,c)=>{const o=$(id);o.className='mbox';void o.offsetWidth;if(c)o.classList.add(c)};
 
